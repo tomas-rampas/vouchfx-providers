@@ -12,6 +12,19 @@ for that provider.
 
 ### Changed
 
+- **The published CLI that hosts a provider is a .NET 10 tool from 1.4.0.** The README
+  and the project-setup guide no longer say the published CLI is a `net8.0` build, and
+  they no longer tell a .NET 10-only machine to pass `--allow-roll-forward` when
+  installing the current tool. Stable GitHub release `v1.4.0` (2026-11-21) and
+  pre-release `v1.5.0-rc.1` target `net10.0`, as does current engine source
+  (`RollForward` is `Major`). They need a .NET 10 runtime, or a newer major runtime when
+  .NET 10 is absent, and they do not start on .NET 8 or 9. `--allow-roll-forward` remains
+  the way to run a CLI through 1.2.1, which targets .NET 8, on a machine that has no
+  .NET 8 runtime. The project-setup guide also records the AWS SDK pins: `v1.4.0` stays
+  on `AWSSDK.S3` 3.7.511.8, and `v1.5.0-rc.1` and current source pin `AWSSDK.DynamoDBv2`
+  4.1.0.3, `AWSSDK.S3` 4.1.2 and `AWSSDK.Core` 4.1.1.2. `AssemblyGraphGuard` refuses two
+  versions of one assembly name before any step runs. `v1.5.0` is not a published
+  GitHub release.
 - **Documentation and site inputs brought up to date.** The Vouched checklist and the Vouched
   request form now name the real secrets mechanism (`${secret:source/path}` resolved by
   `Secret_Helpers.ResolveTemplate`, not `Vars.Secrets`) and a dependency scan that finds

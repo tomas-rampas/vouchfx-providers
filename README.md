@@ -22,12 +22,28 @@ assemblies still target `net8.0`: that is the v1 provider contract target, which
 engine's `vouchfx providers install` installs (it installs only net8.0-compatible assets;
 the hub requires exactly `lib/net8.0`), and it is a build target rather than a
 runtime requirement. Providers run inside the engine, so the runtime you need is the
-engine's: from the engine release that moves to .NET 10, that is the .NET 10 runtime.
-Until that engine release, the published CLI is a net8.0 build; on a .NET 10-only machine
-install it with `dotnet tool install -g vouchfx --allow-roll-forward` (or set
-`DOTNET_ROLL_FORWARD=Major` for the command). `dotnet tool update` has no
-`--allow-roll-forward`, so to change version uninstall the tool, then install it again.
-Test projects target `net10.0`. The
+engine's.
+
+Published `vouchfx` releases from 1.4.0 target `net10.0`, as does a CLI built from
+current engine source (`TargetFramework` is `net10.0`, and `RollForward` is `Major`).
+They need a .NET 10 runtime, or a newer major runtime when .NET 10 is absent, and
+they do not start on .NET 8 or 9. Install the current stable tool without a
+roll-forward flag:
+
+```bash
+dotnet tool install --global vouchfx
+```
+
+Releases through 1.2.1 target .NET 8. On a machine that has .NET 10 and not .NET 8,
+that older tool is the one that needs `--allow-roll-forward` (or
+`DOTNET_ROLL_FORWARD=Major` for the command):
+
+```bash
+dotnet tool install --global vouchfx --version 1.2.1 --allow-roll-forward
+```
+
+`dotnet tool update` has no `--allow-roll-forward`, so to change version uninstall
+the tool, then install it again. Test projects target `net10.0`. The
 [compatibility lane](https://github.com/tomas-rampas/vouchfx-providers/blob/main/.github/workflows/dotnet-compatibility.yml) builds and
 runs template and community conformance tests with only the .NET 10 SDK/runtime installed,
 and the conformance workflow fails if a provider assembly stops targeting `net8.0`.
