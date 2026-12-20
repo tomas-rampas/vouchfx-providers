@@ -12,6 +12,9 @@ for that provider.
 
 ### Changed
 
+- **Site fallback facts refreshed.** The site's last-known-good engine release and `Vouchfx.Sdk`
+  version, shown when the live lookup is unavailable, now match the newest published stable
+  release rather than the older one they carried.
 - **Documentation and site inputs brought up to date.** The Vouched checklist and the Vouched
   request form now name the real secrets mechanism (`${secret:source/path}` resolved by
   `Secret_Helpers.ResolveTemplate`, not `Vars.Secrets`) and a dependency scan that finds
