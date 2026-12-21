@@ -30,10 +30,14 @@ Your provider project must:
 - Target `net8.0`. It is the v1 provider contract target: the engine's `vouchfx providers install`
   installs only `net8.0`-compatible assets (the hub requires exactly `lib/net8.0`), and
   `Vouchfx.Sdk` is `net8.0`. It is a build target, not a runtime
-  requirement, so do not raise it. Build with the .NET 10 SDK. Providers run inside the engine,
-  which needs .NET 10 from the engine release that moves to it. Until that engine release, the
-  published CLI is a net8.0 build; on a .NET 10-only machine install it with
-  `dotnet tool install -g vouchfx --allow-roll-forward` (or set
+  requirement, so do not raise it. Build with the .NET 10 SDK. Providers run inside the
+  published `vouchfx` CLI. Releases from 1.4.0, and a CLI built from current engine source,
+  target `net10.0` (`RollForward` is `Major` on that source). They need a .NET 10 runtime, or
+  a newer major runtime when .NET 10 is absent, and they do not start on .NET 8 or 9. Install
+  the current stable tool with `dotnet tool install --global vouchfx`, with no roll-forward
+  flag. Releases through 1.2.1 target .NET 8; on a machine that has .NET 10 and not .NET 8,
+  that older tool is the one that needs
+  `dotnet tool install --global vouchfx --version 1.2.1 --allow-roll-forward` (or
   `DOTNET_ROLL_FORWARD=Major` for the command). `dotnet tool update` has no
   `--allow-roll-forward`, so to change version uninstall the tool, then install it again.
   Your test project should target `net10.0` (the hub's test projects do, without roll-forward)
@@ -85,6 +89,24 @@ dotnet build your-provider.csproj /p:TreatWarningsAsErrors=true
 ```
 
 Your provider must build with **zero warnings**. The conformance workflow enforces this for all hub submissions.
+
+### AWS SDK assemblies
+
+If the provider references the AWS SDK, ship the same assembly versions as the engine
+release it loads into. Two versions of one assembly name are refused before any step runs:
+`AssemblyGraphGuard` throws `AssemblyVersionConflictException` when the closure contains
+more than one version of the same simple name.
+
+| Engine | `AWSSDK.DynamoDBv2` | `AWSSDK.S3` | `AWSSDK.Core` |
+| --- | --- | --- | --- |
+| Stable `v1.4.0` (`Directory.Packages.props` on that tag) | 3.7.513.4 | 3.7.511.8 | not centrally pinned on that tag |
+| Pre-release `v1.5.0-rc.1`, and current engine source | 4.1.0.3 | 4.1.2 | 4.1.1.2, pinned beside the other two |
+
+`v1.4.0` is the newest stable GitHub release (published 2026-11-21). As of 2026-11-29,
+`v1.5.0` is a section in the engine changelog and not a published GitHub release. The
+engine changelog entry for `1.5.0-rc.1` records what the move to AWSSDK 4 changes for a
+provider and for `script.csharp` steps that call the SDK. `v1.4.0` does not include that
+move.
 
 ## The Model — Strongly-Typed Step Shape
 
