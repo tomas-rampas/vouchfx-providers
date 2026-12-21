@@ -32,6 +32,9 @@ publish or promote a provider package. The sample runner builds its engine and S
 from the source revision in `ENGINE_PIN`, while restoring JsonRpc from NuGet.
 For your own SDK consumer, use the package references below.
 
+The [version compatibility table](https://vouchfx.io/compatibility/) lists the runtime
+target and the matching `Vouchfx.Sdk` version for each Core release it covers.
+
 Add the provider to your application's `.csproj`:
 
 ```xml
