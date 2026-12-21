@@ -22,9 +22,9 @@ assemblies still target `net8.0`: that is the v1 provider contract target, which
 engine's `vouchfx providers install` installs (it installs only net8.0-compatible assets;
 the hub requires exactly `lib/net8.0`), and it is a build target rather than a
 runtime requirement. Providers run inside the engine, so the runtime you need is the
-engine's: from the engine release that moves to .NET 10, that is the .NET 10 runtime.
-Until that engine release, the published CLI is a net8.0 build; on a .NET 10-only machine
-install it with `dotnet tool install -g vouchfx --allow-roll-forward` (or set
+engine's. The [version compatibility table](https://vouchfx.io/compatibility/) lists the
+runtime for each Core release it covers. To install a CLI release that targets .NET 8 on a
+machine with only .NET 10, add `--allow-roll-forward` to `dotnet tool install` (or set
 `DOTNET_ROLL_FORWARD=Major` for the command). `dotnet tool update` has no
 `--allow-roll-forward`, so to change version uninstall the tool, then install it again.
 Test projects target `net10.0`. The
