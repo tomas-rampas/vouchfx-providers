@@ -23,9 +23,9 @@ engine's `vouchfx providers install` installs (it installs only net8.0-compatibl
 the hub requires exactly `lib/net8.0`), and it is a build target rather than a
 runtime requirement. Providers run inside the engine, so the runtime you need is the
 engine's. The [version compatibility table](https://vouchfx.io/compatibility/) lists the
-runtime for each Core release it covers. To install a CLI release that targets .NET 8 on a
-machine with only .NET 10, add `--allow-roll-forward` to `dotnet tool install` (or set
-`DOTNET_ROLL_FORWARD=Major` for the command). `dotnet tool update` has no
+runtime for each Core release it covers. To run a CLI release that targets .NET 8 on a
+machine with only .NET 10, install it with `dotnet tool install --allow-roll-forward`, or set
+`DOTNET_ROLL_FORWARD=Major` whenever you run `vouchfx`. `dotnet tool update` has no
 `--allow-roll-forward`, so to change version uninstall the tool, then install it again.
 Test projects target `net10.0`. The
 [compatibility lane](https://github.com/tomas-rampas/vouchfx-providers/blob/main/.github/workflows/dotnet-compatibility.yml) builds and
