@@ -10,3 +10,15 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # codeql-action's init and analyze must move together. The analyze step refuses a
+    # configuration written by a different init version ("Loaded a configuration file
+    # for version 'X', but running version 'Y'. All steps in a workflow that use
+    # github/codeql-action must use the same version"). Ungrouped, each bump arrives as
+    # its own PR and each PR fails all three CodeQL jobs (csharp, python, actions).
+    # .github/workflows/codeql.yml pins init and analyze to the same SHA. One group makes
+    # Dependabot change both steps in a single PR. The vouchfx and vouchfx-mcp
+    # dependabot.yml files declare the same group.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
